@@ -885,7 +885,7 @@ function renderCal(){CAL=datesWith();const MN=['1月','2月','3月','4月','5月
     const dots=document.createElement('div');dots.className='dots';
     if(info&&(!tripActive()||inTrip)&&ds>=TODAY){const dot=document.createElement('div');dot.className='dot';const[hf,hw]=info;dot.style.background=(hf&&hw)?'#6d3ba8':hf?'#d85a30':'#378add';dots.appendChild(dot);}
     el.appendChild(dots);
-    if(ds>=TODAY)el.addEventListener('click',()=>{S.date=(S.date===ds?null:ds);S.pref=null;renderCal();renderMap();renderList();});g.appendChild(el);}}
+    if(ds>=TODAY)el.addEventListener('click',()=>{S.date=(S.date===ds?null:ds);S.pref=null;renderCal();renderMap();renderList();writeHash();});g.appendChild(el);}}
 function buildMap(){const svg=$('e_mapsvg');const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='e_mapg';svg.appendChild(g);const mug=document.createElementNS('http://www.w3.org/2000/svg','g');mug.id='e_munig';mug.style.display='none';svg.appendChild(mug);const pog=document.createElementNS('http://www.w3.org/2000/svg','g');pog.id='e_prefoutline';svg.appendChild(pog);const mg=document.createElementNS('http://www.w3.org/2000/svg','g');mg.id='e_markg';svg.appendChild(mg);
   // ベース剪影レイヤー：残った微小な隙間を境界色で埋める（N03ならほぼ不要だが保険）
   baseEls=[];baseByCode={};const BC=MAPC();PATHS.forEach(({id,d})=>{const b=document.createElementNS('http://www.w3.org/2000/svg','path');b.setAttribute('d',d);b.setAttribute('fill',BC.pstroke);b.setAttribute('stroke',BC.pstroke);b.setAttribute('stroke-width',mapSW(0.4));b.setAttribute('stroke-linejoin','round');b.style.pointerEvents='none';g.appendChild(b);baseEls.push(b);baseByCode[id]=b;});
@@ -1170,12 +1170,12 @@ function init(){
     $('e_elist').style.display=S.trip?'none':'';
     $('e_tripout').style.display=S.trip?'block':'none';
     renderCal();renderMap();
-    if(S.trip)tripRender();};
+    if(S.trip)tripRender();writeHash();};
   tf2.addEventListener('change',()=>{S.tfrom=tf2.value;
     if(S.tfrom){const dt=new Date(S.tfrom+'T00:00');S.y=dt.getFullYear();S.m=dt.getMonth()+1;tt2.min=S.tfrom;}
-    renderCal();renderMap();tripRender();
+    renderCal();renderMap();tripRender();writeHash();
     if(S.tfrom){tt2.focus();try{tt2.showPicker&&tt2.showPicker();}catch(e){}}});
-  tt2.addEventListener('change',()=>{S.tto=tt2.value;renderCal();renderMap();tripRender();});
+  tt2.addEventListener('change',()=>{S.tto=tt2.value;renderCal();renderMap();tripRender();writeHash();});
   // URL ハッシュから状態を復元（共有リンク対応）。UI コントロールも同期させる。
   function applyHash(){const h=location.hash.replace(/^#/,'');if(!h)return;const p=new URLSearchParams(h);
     if(p.has('t')){S.ft=p.get('t');['all','f','w'].forEach(y=>$('e_t-'+y).className='chip'+(y===S.ft?' on'+(y==='f'?' cf':y==='w'?' cw':''):''));}
