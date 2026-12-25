@@ -59,7 +59,7 @@ body{
 .chip.on{background:#1a1916;border-color:#1a1916;color:#fff}
 .chip.on.cf{background:#b8431f;border-color:#b8431f}
 .chip.on.cw{background:#2c6ea8;border-color:#2c6ea8}
-.chip:focus-visible,.fsel:focus-visible,.nb:focus-visible,.reset-btn:focus-visible,
+.dc:focus-visible,.chip:focus-visible,.fsel:focus-visible,.nb:focus-visible,.reset-btn:focus-visible,
 .mselbtn:focus-visible,.mselpop input:focus-visible,.lnk:focus-visible,.elink:focus-visible,
 .tripfld input:focus-visible,.fld input:focus-visible,.fld select:focus-visible{
   outline:2px solid rgba(55,138,221,.65);outline-offset:2px;
@@ -662,17 +662,17 @@ body.dark .reset-btn:hover{background:#373c47}
       <div class="fbar-row fbar-r1">
         <div class="fgrp"><span class="lbl">種類</span>
           <button class="chip on" id="e_t-all">すべて</button><button class="chip" id="e_t-f">祭り</button><button class="chip" id="e_t-w">花火</button></div>
-        <div class="fgrp"><span class="lbl">地区</span><select class="fsel" id="e_region"><option value="">全国</option></select></div>
-        <div class="fgrp"><span class="lbl">検索</span><input class="fsearch" id="e_q" type="search" placeholder="イベント名・会場" autocomplete="off"></div>
+        <div class="fgrp"><span class="lbl">地区</span><select class="fsel" id="e_region" aria-label="地域"><option value="">全国</option></select></div>
+        <div class="fgrp"><span class="lbl">検索</span><input class="fsearch" id="e_q" aria-label="検索" type="search" placeholder="イベント名・会場" autocomplete="off"></div>
         <button class="copylink" id="e_copylink" title="現在の絞り込み状態のリンクをコピー">リンクをコピー</button>
       </div>
       <div class="fbar-row fbar-r2">
         <div class="fsec fg-f">
           <span class="seclbl cf">祭り</span><span class="sep"></span>
           <div class="fgrp" id="g_adm"><span class="lbl">入場</span>
-            <select class="fsel" id="e_adm"><option value="all">すべて</option><option value="free">無料</option><option value="paid">有料</option></select></div>
+            <select class="fsel" id="e_adm" aria-label="祭りの入場"><option value="all">すべて</option><option value="free">無料</option><option value="paid">有料</option></select></div>
           <div class="fgrp" id="g_park_f"><span class="lbl">駐車場</span>
-            <select class="fsel" id="e_park_f"><option value="all">すべて</option><option value="yes">有</option><option value="no">無</option></select></div>
+            <select class="fsel" id="e_park_f" aria-label="祭りの駐車場"><option value="all">すべて</option><option value="yes">有</option><option value="no">無</option></select></div>
         </div>
         <div class="fsec fg-w">
           <span class="seclbl cw">花火</span><span class="sep"></span>
@@ -687,19 +687,19 @@ body.dark .reset-btn:hover{background:#373c47}
               </div>
             </div></div>
           <div class="fgrp" id="g_seat"><span class="lbl">有料席</span>
-            <select class="fsel" id="e_seat"><option value="all">すべて</option><option value="yes">有</option><option value="no">無</option></select></div>
+            <select class="fsel" id="e_seat" aria-label="花火の有料席"><option value="all">すべて</option><option value="yes">有</option><option value="no">無</option></select></div>
           <div class="fgrp" id="g_stall"><span class="lbl">屋台</span>
-            <select class="fsel" id="e_stall"><option value="all">すべて</option><option value="yes">有</option><option value="no">無</option></select></div>
+            <select class="fsel" id="e_stall" aria-label="花火の屋台"><option value="all">すべて</option><option value="yes">有</option><option value="no">無</option></select></div>
           <div class="fgrp" id="g_park_w"><span class="lbl">駐車場</span>
-            <select class="fsel" id="e_park_w"><option value="all">すべて</option><option value="yes">有</option><option value="no">無</option></select></div>
+            <select class="fsel" id="e_park_w" aria-label="花火の駐車場"><option value="all">すべて</option><option value="yes">有</option><option value="no">無</option></select></div>
         </div>
       </div>
       <div class="fbar-row triprow">
         <span class="tripsw" id="e_triptoggle">旅行プラン<span class="sw"></span></span>
         <span class="tripdiv" id="e_tripdiv" style="display:none"></span>
         <span class="fgrp tripfld" id="e_tripfld" style="display:none">
-          <span class="lbl">出発日</span><input type="date" id="e_tfrom">
-          <span class="lbl">帰着日</span><input type="date" id="e_tto">
+          <span class="lbl">出発日</span><input type="date" id="e_tfrom" aria-label="出発日">
+          <span class="lbl">帰着日</span><input type="date" id="e_tto" aria-label="帰着日">
         </span>
       </div>
     </div>
@@ -769,7 +769,11 @@ const _rc=_mraw(PRJ_CX,PRJ_CY);
 function toPx(lon,lat){const p=_mraw(lon,lat);return[PRJ_TX+PRJ_SCALE*(p[0]-_rc[0]),PRJ_TY-PRJ_SCALE*(p[1]-_rc[1])];}
 function hexRgb(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
 function lerp(c1,c2,t){const a=hexRgb(c1),b=hexRgb(c2);return`rgb(${Math.round(a[0]+(b[0]-a[0])*t)},${Math.round(a[1]+(b[1]-a[1])*t)},${Math.round(a[2]+(b[2]-a[2])*t)})`;}
-function gmaps(e){return e.mu||`https://www.google.com/maps/search/?api=1&query=${e.la},${e.ln}`;}
+// 名称・会場・URL は外部サイト由来。HTML に差し込む前に必ずここを通す。
+const _E={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>_E[c]);}
+function safeUrl(u){return /^https:\/\//i.test(u||'')?u:'';}   // javascript: 等を弾く
+function gmaps(e){return safeUrl(e.mu)||`https://www.google.com/maps/search/?api=1&query=${e.la},${e.ln}`;}
 function weatherL(e){return`https://www.google.com/search?q=${encodeURIComponent(e.p+' 天気')}`;}
 function $(id){return document.getElementById(id);}
 function isYmd(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v||''))return false;const t=new Date(v+'T00:00Z');return !isNaN(t)&&t.toISOString().slice(0,10)===v;}
@@ -885,6 +889,8 @@ function renderCal(){CAL=datesWith();const MN=['1月','2月','3月','4月','5月
     const dots=document.createElement('div');dots.className='dots';
     if(info&&(!tripActive()||inTrip)&&ds>=TODAY){const dot=document.createElement('div');dot.className='dot';const[hf,hw]=info;dot.style.background=(hf&&hw)?'#6d3ba8':hf?'#d85a30':'#378add';dots.appendChild(dot);}
     el.appendChild(dots);
+    if(ds>=TODAY){el.tabIndex=0;el.dataset.d=ds;el.setAttribute('role','button');el.setAttribute('aria-label',ds);el.setAttribute('aria-pressed',S.date===ds);
+      el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();el.click();const n=g.querySelector(`[data-d="${ds}"]`);if(n)n.focus();}});}
     if(ds>=TODAY)el.addEventListener('click',()=>{S.date=(S.date===ds?null:ds);S.pref=null;renderCal();renderMap();renderList();writeHash();});g.appendChild(el);}}
 function buildMap(){const svg=$('e_mapsvg');const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='e_mapg';svg.appendChild(g);const mug=document.createElementNS('http://www.w3.org/2000/svg','g');mug.id='e_munig';mug.style.display='none';svg.appendChild(mug);const pog=document.createElementNS('http://www.w3.org/2000/svg','g');pog.id='e_prefoutline';svg.appendChild(pog);const mg=document.createElementNS('http://www.w3.org/2000/svg','g');mg.id='e_markg';svg.appendChild(mg);
   // ベース剪影レイヤー：残った微小な隙間を境界色で埋める（N03ならほぼ不要だが保険）
@@ -975,13 +981,13 @@ function renderMarkers(animate=true){const mg=$('e_markg');mg.innerHTML='';if(_a
       c.setAttribute('cx',cx.toFixed(1));c.setAttribute('cy',cy.toFixed(1));c.setAttribute('r',(5/S.tk).toFixed(2));c.setAttribute('fill',e.t==='f'?C.mkf:C.mkw);c.setAttribute('fill-opacity','0.85');c.setAttribute('stroke',C.mkstroke);c.setAttribute('stroke-width',(1/S.tk).toFixed(2));c.classList.add('mk');if(fade)c.classList.add('mkanim');
       c.addEventListener('mouseenter',()=>{c.setAttribute('r',(7/S.tk).toFixed(2));$('e_tipn').textContent=(e.t==='f'?'':'')+e.n;let s=`${e.p}・${e.v}`;if(e.t==='w'&&e.sc)s+='／規模:'+e.sc;$('e_tips').textContent=s;$('e_tip').style.display='block';});
       c.addEventListener('mouseleave',()=>{c.setAttribute('r',(5/S.tk).toFixed(2));$('e_tip').style.display='none';});
-      c.addEventListener('click',ev=>{ev.stopPropagation();if(e.u)window.open(e.u,'_blank');});mg.appendChild(c);}
+      c.addEventListener('click',ev=>{ev.stopPropagation();if(safeUrl(e.u))window.open(e.u,'_blank','noopener');});mg.appendChild(c);}
     else{const n=cl.m.length,rpx=clusRadiusPx(n),g=document.createElementNS(SVGNS,'g');g.classList.add('mkclus');if(fade)g.classList.add('mkanim');
       let hf=false,hw=false;for(const it of cl.m){if(it.e.t==='f')hf=true;else hw=true;if(hf&&hw)break;}const col=(hf&&hw)?C.mkb:hf?C.mkf:C.mkw;
       const halo=document.createElementNS(SVGNS,'circle');halo.setAttribute('cx',cl.x.toFixed(1));halo.setAttribute('cy',cl.y.toFixed(1));halo.setAttribute('r',((rpx*1.25)/S.tk).toFixed(2));halo.setAttribute('fill',col);halo.setAttribute('fill-opacity','0.18');g.appendChild(halo);
       const c=document.createElementNS(SVGNS,'circle');c.setAttribute('cx',cl.x.toFixed(1));c.setAttribute('cy',cl.y.toFixed(1));c.setAttribute('r',(rpx/S.tk).toFixed(2));c.setAttribute('fill',col);c.setAttribute('fill-opacity','0.92');c.setAttribute('stroke','#fff');c.setAttribute('stroke-opacity','0.85');c.setAttribute('stroke-width',(1/S.tk).toFixed(2));g.appendChild(c);
       const t=document.createElementNS(SVGNS,'text');t.setAttribute('x',cl.x.toFixed(1));t.setAttribute('y',cl.y.toFixed(1));t.setAttribute('fill','#fff');t.setAttribute('font-size',(Math.max(12,Math.min(rpx*0.85,15))/S.tk).toFixed(2));t.textContent=n;g.appendChild(t);
-      g.addEventListener('mouseenter',()=>{const MAXN=10;const names=cl.m.slice(0,MAXN).map(it=>(it.e.t==='f'?'':'')+it.e.n).join('<br>');const more=cl.m.length>MAXN?`<br>…他 ${cl.m.length-MAXN}件`:'';$('e_tipn').textContent=n+'件';$('e_tips').innerHTML=names+more+'<br><span style="opacity:.55">クリックで拡大</span>';$('e_tip').style.display='block';});
+      g.addEventListener('mouseenter',()=>{const MAXN=10;const names=cl.m.slice(0,MAXN).map(it=>esc(it.e.n)).join('<br>');const more=cl.m.length>MAXN?`<br>…他 ${cl.m.length-MAXN}件`:'';$('e_tipn').textContent=n+'件';$('e_tips').innerHTML=names+more+'<br><span style="opacity:.55">クリックで拡大</span>';$('e_tip').style.display='block';});
       g.addEventListener('mouseleave',()=>{$('e_tip').style.display='none';});
       g.addEventListener('click',ev=>{ev.stopPropagation();const nk=Math.min(80,S.tk*2.4);cancelAnim();animTo(270-nk*cl.x,260-nk*cl.y,nk);});
       mg.appendChild(g);}});}
@@ -1019,7 +1025,7 @@ function renderList(){const body=$('e_elistbody'),h=$('e_elisth');let ids=(S.dat
   h.innerHTML=`${label}（${ids.length}件）`+(_flt?`<span class="elist-note">※ 終了分は非表示（日本時間）</span>`:'');body.innerHTML='';
   if(!ids.length){body.innerHTML='<div class="empty-l">該当なし</div>';return;}
   ids.slice(0,200).forEach(id=>{const e=EV[id];const row=document.createElement('div');row.className='erow';const meta=[e.p];if(e.t==='w'&&e.sc&&e.sc!=='不明')meta.push('規模'+e.sc);meta.push(e.pd===true?'有料':e.pd===false?'無料':'');
-    row.innerHTML=`<span class="ebadge ${e.t}">${e.t==='f'?'祭り':'花火'}</span><span class="ename">${e.n}</span><span class="emeta">${meta.filter(Boolean).join(' · ')}</span>`+(e.u?`<a class="elink" href="${e.u}" target="_blank" onclick="event.stopPropagation()">詳細↗</a>`:'');
+    row.innerHTML=`<span class="ebadge ${e.t}">${e.t==='f'?'祭り':'花火'}</span><span class="ename">${esc(e.n)}</span><span class="emeta">${meta.filter(Boolean).map(esc).join(' · ')}</span>`+(safeUrl(e.u)?`<a class="elink" href="${esc(e.u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">詳細↗</a>`:'');
     row.addEventListener('click',()=>{if(e.pc){const p=pathEls[e.pc];if(p)selectPref(e.pc,p);}});body.appendChild(row);});
   if(ids.length>200){const d=document.createElement('div');d.className='empty-l';d.textContent=`他 ${ids.length-200}件…`;body.appendChild(d);}}
 function panzoom(){const wrap=$('e_svgwrap'),svg=$('e_mapsvg');
@@ -1088,14 +1094,14 @@ function refresh(){renderCal();renderMap();renderList();fcount();if(S.trip)tripR
 function tripPass(e){return pass(e)&&e.d0<=S.tto&&e.d1>=S.tfrom;}
 function tripEvCard(id){const e=EV[id];
   const pp=e.pd===true?'<span class="pill paid">有料</span>':e.pd===false?'<span class="pill free">無料</span>':'';
-  const sp=e.t==='w'&&e.sc&&e.sc!=='不明'?`<span class="pill">規模 ${e.sc}</span>`:'';
+  const sp=e.t==='w'&&e.sc&&e.sc!=='不明'?`<span class="pill">規模 ${esc(e.sc)}</span>`:'';
   const dn=e.nd>1?'<span class="pill">連日開催</span>':'';
-  return `<div class="ev"><div class="ev-top"><span class="badge ${e.t}">${e.t==='f'?'祭り':'花火'}</span><span class="ev-name">${e.n}</span>${sp}${pp}${dn}</div>
-    <div class="ev-meta">${e.p}・${e.v}</div>
-    ${e.et?`<div class="ev-meta">${e.et}</div>`:''}
-    ${e.ac?`<div class="ev-meta">${e.ac}</div>`:''}
-    <div class="ev-links">${e.u?`<a class="lnk primary" href="${e.u}" target="_blank">公式詳細 ↗</a>`:''}
-    <a class="lnk" href="${gmaps(e)}" target="_blank">地図</a><a class="lnk" href="${weatherL(e)}" target="_blank">天気</a></div></div>`;}
+  return `<div class="ev"><div class="ev-top"><span class="badge ${e.t}">${e.t==='f'?'祭り':'花火'}</span><span class="ev-name">${esc(e.n)}</span>${sp}${pp}${dn}</div>
+    <div class="ev-meta">${esc(e.p)}・${esc(e.v)}</div>
+    ${e.et?`<div class="ev-meta">${esc(e.et)}</div>`:''}
+    ${e.ac?`<div class="ev-meta">${esc(e.ac)}</div>`:''}
+    <div class="ev-links">${safeUrl(e.u)?`<a class="lnk primary" href="${esc(e.u)}" target="_blank" rel="noopener">公式詳細 ↗</a>`:''}
+    <a class="lnk" href="${esc(gmaps(e))}" target="_blank" rel="noopener">地図</a><a class="lnk" href="${esc(weatherL(e))}" target="_blank" rel="noopener">天気</a></div></div>`;}
 function tripRender(){
   if(!S.trip)return;
   if(!S.tfrom||!S.tto){$('e_tsummary').innerHTML='<span style="color:#94a3b8">出発日と帰着日を入力してください </span>';$('e_titin').innerHTML='';return;}
